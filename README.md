@@ -9,6 +9,8 @@ The goal is not to prove causality.  The goal is to discover candidate
 textures, materials, shapes, colors, backgrounds, and co-occurring cues that may
 act like candidate shortcut cues for a fixed classifier.
 
+> **Known issue: reported classifier scores are not reliable.** Images were normalised twice before classification: once by our preprocessing and once inside the RobustBench model. This affects the optimisation feedback, AMR@1, AMR@5, the real-image baseline and the Grad-CAM maps. The saved results are kept as legacy results until the images are rescored.
+
 ## Final Pipeline
 
 ```text
@@ -258,6 +260,13 @@ prompt metadata, and initial prompt source metadata as supporting diagnostics.
 Mean target confidence, median target confidence, and mean target rank are still
 saved in `results/inference_summary.json` as internal diagnostics, but they are
 not central to the final presentation.
+
+## Limitations
+
+- **No control condition.** The initial prompts were not evaluated on 100 images, so the results do not show that prompt optimisation improved activation.
+- **Noisy prompt selection.** The best prompt was chosen from one generated image per step.
+- **Real images come from the ImageNet training split,** not the validation split as the report states.
+- **Exploratory only.** Generated cues are candidates and do not show that the classifier relies on them.
 
 ## Main Files
 
