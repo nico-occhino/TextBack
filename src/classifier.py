@@ -22,15 +22,22 @@ class RobustBenchImageNetClassifier:
             import torch
             from PIL import Image
             from robustbench.utils import load_model
+            from torchvision import transforms
             from torchvision.models import ResNet50_Weights
 
             self.torch = torch
             self.Image = Image
             self.device = device
 
-            weights = ResNet50_Weights.DEFAULT
-            self.preprocess = weights.transforms()
-            self.labels = weights.meta["categories"]
+            # The RobustBench model normalises its input, so images stay in [0, 1] here.
+            self.preprocess = transforms.Compose(
+                [
+                    transforms.Resize(256, interpolation=transforms.InterpolationMode.BICUBIC),
+                    transforms.CenterCrop(224),
+                    transforms.ToTensor(),
+                ]
+            )
+            self.labels = ResNet50_Weights.DEFAULT.meta["categories"]
             self.label_to_index = {
                 label: index for index, label in enumerate(self.labels)
             }

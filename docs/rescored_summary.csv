@@ -1,0 +1,11 @@
+kind,target_class,n,saved_top1,saved_top5,fixed_top1,fixed_top5,fixed_232_top1,fixed_232_top5
+generated,tabby,100,0.02,0.2,0.12,0.49,0.12,0.43
+generated,cowboy hat,100,0.31,0.67,0.56,0.81,0.53,0.8
+generated,sports car,100,0.44,0.87,0.89,0.98,0.93,0.99
+generated,book jacket,100,0.08,0.24,0.13,0.47,0.14,0.41
+generated,volcano,100,0.36,0.59,0.74,0.86,0.76,0.87
+real,tabby,50,0.12,0.48,0.64,0.96,0.64,0.96
+real,cowboy hat,50,0.34,0.54,0.54,0.78,0.56,0.78
+real,sports car,50,0.34,0.78,0.6,0.96,0.58,0.98
+real,book jacket,50,0.2,0.68,0.56,0.8,0.48,0.8
+real,volcano,50,0.4,0.54,0.78,0.86,0.8,0.88
