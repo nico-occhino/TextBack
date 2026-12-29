@@ -9,7 +9,7 @@ The goal is not to prove causality.  The goal is to discover candidate
 textures, materials, shapes, colors, backgrounds, and co-occurring cues that may
 act like candidate shortcut cues for a fixed classifier.
 
-> **Known issue: reported classifier scores are not reliable.** Images were normalised twice before classification: once by our preprocessing and once inside the RobustBench model. This affects the optimisation feedback, AMR@1, AMR@5, the real-image baseline and the Grad-CAM maps. The saved results are kept as legacy results until the images are rescored.
+> **Corrected scores.** The original run normalised images twice before classification. The classifier is fixed and the saved images have been rescored (see [Results](#results)). The prompts were still optimised with the original scores.
 
 ## Final Pipeline
 
@@ -261,7 +261,34 @@ Mean target confidence, median target confidence, and mean target rank are still
 saved in `results/inference_summary.json` as internal diagnostics, but they are
 not central to the final presentation.
 
+## Results
+
+Top-1 and top-5 are the share of images where the target class ranks first or in
+the first five. There are 100 generated images per class (final prompts, final
+config) and 50 real ImageNet images per class.
+
+| Class | Generated top-1 | Generated top-5 | Real top-1 | Real top-5 | Original generated top-1 |
+|---|---:|---:|---:|---:|---:|
+| sports car | 89% | 98% | 60% | 96% | 44% |
+| volcano | 74% | 86% | 78% | 86% | 36% |
+| cowboy hat | 56% | 81% | 54% | 78% | 31% |
+| book jacket | 13% | 47% | 56% | 80% | 8% |
+| tabby | 12% | 49% | 64% | 96% | 2% |
+
+The "original" column is the run with images normalised twice.  Putting the bug
+back reproduces the original scores for all 750 images.  The full table is in
+`docs/rescored_summary.csv`, where `saved` is the original run, `fixed` is the
+corrected one, and `fixed_232` keeps the original resize and crop.
+
+To repeat the rescoring, which needs the saved images and checkpoint:
+
+```bash
+python scripts/rescore_saved_images.py . docs
+```
+
 ## Limitations
+
+- **Prompts were optimised with the wrong scores.** Rescoring corrects the measurement, not the prompt search. The saved Grad-CAM maps also come from the original run.
 
 - **No control condition.** The initial prompts were not evaluated on 100 images, so the results do not show that prompt optimisation improved activation.
 - **Noisy prompt selection.** The best prompt was chosen from one generated image per step.
@@ -282,6 +309,7 @@ scripts/check_environment.py     dependency and key checker
 scripts/list_imagenet_classes.py ImageNet label lookup
 scripts/evaluate_real_subset.py  real ImageNet subset baseline evaluation
 scripts/run_gradcam.py           post-hoc Captum Grad-CAM analysis
+scripts/rescore_saved_images.py  rescoring of saved images after the fix
 scripts/run_optimization.py      TextBack optimization entry point
 scripts/run_inference.py         TextBack inference entry point
 scripts/inspect_results.py       compact result summary
